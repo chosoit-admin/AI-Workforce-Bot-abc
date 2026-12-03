@@ -3,10 +3,10 @@
 > **Mục đích tài liệu:** Bản đồ định vị mã nguồn giúp **Dev AI Agent** xác định nhanh các file liên quan khi phân tích Root Cause và tạo Pull Request.
 
 ## 1. Tech Stack tổng quan
-- **Language / Runtime:** [VD: TypeScript / Node.js v20]
-- **Framework:** [VD: Express / NestJS / Next.js]
-- **Database & ORM:** [VD: PostgreSQL + Prisma / Mongoose]
-- **Testing Framework:** [VD: Jest / Vitest]
+- **Language / Runtime:** [TypeScript / Node.js v20]
+- **Framework:** [Express / NestJS / Next.js]
+- **Database & ORM:** [mysql]
+- **Testing Framework:** [Jest / Vitest]
 
 ## 2. Cấu trúc thư mục mã nguồn (Directory Map)
 ```text

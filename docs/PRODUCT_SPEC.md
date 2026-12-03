@@ -3,7 +3,7 @@
 > **Mục đích tài liệu:** Cung cấp quy tắc nghiệp vụ chuẩn cho **QC AI Agent** đối chiếu khi phân loại (Triage) Bug Report.
 
 ## 1. Tổng quan sản phẩm
-- **Tên hệ thống:** [Tên sản phẩm / dự án của bạn]
+- **Tên hệ thống:** [AI-Workforce-Bot-abc]
 - **Mô tả ngắn:** [Mô tả 2-3 câu về chức năng cốt lõi của hệ thống]
 - **Đối tượng người dùng:** [Admin, End-user, Merchant...]
 

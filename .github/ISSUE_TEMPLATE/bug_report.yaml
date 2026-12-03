@@ -1,0 +1,71 @@
+name: Bug Report (AI Triage Ready)
+description: Báo cáo lỗi hệ thống để QC AI Agent tự động phân tích và điều phối
+title: "[BUG] "
+labels: ["bug", "status:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Vui lòng điền đầy đủ thông tin bên dưới. Hệ thống **QC AI Agent** sẽ tự động kiểm tra và đối chiếu với đặc tả sản phẩm.
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Môi trường phát hiện lỗi (Environment)
+      options:
+        - Production
+        - Staging
+        - Development / Local
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Module / Thành phần liên quan
+      options:
+        - Frontend / UI
+        - Backend API
+        - Database / Data Pipeline
+        - Authentication / Security
+        - Third-party Integration
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Mô tả lỗi & Hành vi thực tế (Actual Behavior)
+      description: Mô tả ngắn gọn lỗi đang xảy ra là gì.
+      placeholder: "Ví dụ: Khi user nhấn nút Checkout với giỏ hàng trống hoặc mã giảm giá hết hạn, API trả về lỗi 500..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Hành vi mong đợi (Expected Behavior)
+      description: Hệ thống lẽ ra phải hoạt động như thế nào theo đặc tả?
+      placeholder: "Ví dụ: Hệ thống phải trả về HTTP 400 kèm thông báo 'Mã giảm giá không hợp lệ'."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện (Steps to Reproduce)
+      value: |
+        1. Truy cập vào...
+        2. Thực hiện thao tác...
+        3. Quan sát kết quả...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error Logs / Stack Trace / Payload
+      description: Dán log lỗi từ console, server hoặc network response vào đây (rất quan trọng cho Dev AI Agent).
+      render: shell
+    validations:
+      required: false

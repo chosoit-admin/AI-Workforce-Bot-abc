@@ -1,0 +1,40 @@
+name: aiwf-approval
+
+services:
+  postgres:
+    image: ${AIWF_POSTGRES_IMAGE:-postgres:16.16-alpine@sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf}
+    container_name: aiwf-postgres
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 0.5
+    environment:
+      POSTGRES_DB: aiwf_approval
+      POSTGRES_USER: aiwf_bootstrap
+      POSTGRES_PASSWORD_FILE: /run/secrets/bootstrap_password
+      POSTGRES_INITDB_ARGS: --auth-local=scram-sha-256 --auth-host=scram-sha-256
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=20", "-c", "hba_file=/etc/aiwf/pg_hba.conf"]
+    secrets: [bootstrap_password]
+    volumes:
+      - approval_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+      - ./pg_hba.conf:/etc/aiwf/pg_hba.conf:ro
+    networks: [n8n]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-p", "5432", "-U", "aiwf_runtime", "-d", "aiwf_approval"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+secrets:
+  bootstrap_password:
+    file: ${AIWF_BOOTSTRAP_PASSWORD_FILE:?Set an absolute protected password file path}
+
+volumes:
+  approval_data:
+    name: aiwf_postgres_data
+
+networks:
+  n8n:
+    external: true
+    name: n8n_default

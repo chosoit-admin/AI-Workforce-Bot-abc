@@ -1,0 +1,51 @@
+name: aiwf-approval-test
+
+services:
+  postgres:
+    image: ${AIWF_POSTGRES_IMAGE:-postgres:16.16-alpine@sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf}
+    restart: "no"
+    mem_limit: 512m
+    cpus: 0.5
+    environment:
+      POSTGRES_DB: aiwf_approval_test
+      POSTGRES_USER: aiwf_bootstrap
+      POSTGRES_PASSWORD_FILE: /run/secrets/bootstrap_password
+      POSTGRES_INITDB_ARGS: --auth-local=scram-sha-256 --auth-host=scram-sha-256
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=20"]
+    secrets: [bootstrap_password]
+    volumes:
+      - test_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    networks: [test_private]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-p", "5432", "-U", "aiwf_bootstrap", "-d", "aiwf_approval_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+  tests:
+    build: ./tests
+    mem_limit: 256m
+    cpus: 0.5
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGDATABASE: aiwf_approval_test
+      PGUSER: aiwf_bootstrap
+      AIWF_TEST_PASSWORD_FILE: /run/secrets/bootstrap_password
+    secrets: [bootstrap_password]
+    networks: [test_private]
+    profiles: [regression]
+
+secrets:
+  bootstrap_password:
+    file: ${AIWF_TEST_BOOTSTRAP_PASSWORD_FILE:?Set a disposable test password file path}
+
+volumes:
+  test_data:
+
+networks:
+  test_private:
+    internal: true

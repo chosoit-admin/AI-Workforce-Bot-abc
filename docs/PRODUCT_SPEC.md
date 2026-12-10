@@ -27,3 +27,5 @@ QC AI Agent sử dụng bảng này để gán nhãn `severity:*`:
 - **High:** Tính năng chính bị hỏng nhưng có cách xử lý tạm (workaround), sai lệch tính toán tiền/dữ liệu.
 - **Medium:** Lỗi giao diện ảnh hưởng trải nghiệm, thông báo lỗi hiển thị sai ngữ cảnh nhưng không chặn luồng nghiệp vụ.
 - **Low:** Lỗi chính tả, lệch alignment nhỏ, cải tiến UX.
+
+HTTP 500 có thể tái hiện và chỉ xảy ra khi nhập voucher không hợp lệ hoặc đã hết hạn được xếp mức **High**. Chỉ xếp mức **Critical** khi có thêm bằng chứng đáp ứng tiêu chí Critical ở trên.

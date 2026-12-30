@@ -15,7 +15,7 @@ const INVALID_TIMESTAMP_MESSAGE = 'Invalid timestamp';
  * @returns {{ status: number, error_code?: string, message?: string }}
  */
 export function validateVoucher(expiresAt, now) {
-  if (!isFiniteEpochMilliseconds(expiresAt) || !isFiniteEpochMilliseconds(now)) {
+  if (!isSafeEpochMilliseconds(expiresAt) || !isSafeEpochMilliseconds(now)) {
     return {
       status: HTTP_BAD_REQUEST,
       error_code: INVALID_TIMESTAMP_ERROR_CODE,
@@ -34,6 +34,6 @@ export function validateVoucher(expiresAt, now) {
   return { status: HTTP_OK };
 }
 
-function isFiniteEpochMilliseconds(value) {
-  return typeof value === 'number' && Number.isFinite(value);
+function isSafeEpochMilliseconds(value) {
+  return Number.isSafeInteger(value);
 }

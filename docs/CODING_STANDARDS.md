@@ -1,7 +1,6 @@
 #### 4. `docs/CODING_STANDARDS.md`
 Tài liệu này đóng vai trò như "tech lead khó tính" ép **Dev AI Agent** viết code vá lỗi, đặt tên biến, xử lý ngoại lệ và viết kèm Unit Test đúng chuẩn trước khi mở Draft PR.
 
-```markdown
 # Coding Standards & PR Guidelines
 
 > **Mục đích tài liệu:** Quy chuẩn bắt buộc dành cho **Dev AI Agent** khi sinh mã nguồn (Code Patch) và tạo Pull Request.

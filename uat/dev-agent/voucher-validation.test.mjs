@@ -65,3 +65,34 @@ test('should not classify HTTP 429 as a validator outcome', () => {
   assert.equal(result.status, 200);
   assert.notEqual(result.status, 429);
 });
+
+const INVALID_TIMESTAMP_RESPONSE = {
+  status: 400,
+  error_code: 'INVALID_TIMESTAMP',
+  message: 'Invalid timestamp',
+};
+
+test('should reject fractional timestamps in either argument', () => {
+  assert.deepEqual(validateVoucher(FUTURE + 0.5, NOW), INVALID_TIMESTAMP_RESPONSE);
+  assert.deepEqual(validateVoucher(FUTURE, NOW + 0.5), INVALID_TIMESTAMP_RESPONSE);
+});
+
+test('should reject unsafe integer timestamps in either argument', () => {
+  for (const invalidValue of [Number.MAX_SAFE_INTEGER + 1, Number.MIN_SAFE_INTEGER - 1]) {
+    assert.deepEqual(validateVoucher(invalidValue, NOW), INVALID_TIMESTAMP_RESPONSE);
+    assert.deepEqual(validateVoucher(FUTURE, invalidValue), INVALID_TIMESTAMP_RESPONSE);
+  }
+});
+
+test('should reject non-number now inputs', () => {
+  for (const invalidValue of [undefined, null, '1700000000000', {}, []]) {
+    assert.deepEqual(validateVoucher(FUTURE, invalidValue), INVALID_TIMESTAMP_RESPONSE);
+  }
+});
+
+test('should accept zero and negative integral epochs', () => {
+  assert.deepEqual(validateVoucher(0, -1), { status: 200 });
+  assert.deepEqual(validateVoucher(-1, -2), { status: 200 });
+  assert.deepEqual(validateVoucher(1, 0), { status: 200 });
+  assert.deepEqual(validateVoucher(0, 0), EXPIRED_RESPONSE);
+});

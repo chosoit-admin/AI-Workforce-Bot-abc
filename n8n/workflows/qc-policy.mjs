@@ -22,6 +22,7 @@ export function validateQc(raw, issue, rules) {
       !text(qc.analysis) || !stringArray(qc.missing_information) ||
       !ruleArray(qc.referenced_rules) || !ruleArray(qc.violated_rules) ||
       !qc.violated_rules.every(rule => qc.referenced_rules.includes(rule)) ||
+      (qc.classification === 'confirmed_bug' && qc.violated_rules.length === 0) ||
       (qc.classification !== 'confirmed_bug' && (qc.violated_rules.length > 0 || qc.severity !== 'unknown'))) {
     throw new Error('QC response does not match the expected schema or context.');
   }

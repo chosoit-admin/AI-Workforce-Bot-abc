@@ -60,3 +60,17 @@ test('Critical accepts matching independently reviewed matrix evidence', () => {
   const result = { ...qc(context), severity: 'critical', analysis: 'Valid checkout repeatedly fails with HTTP 500 across the main flow.' };
   assert.equal(validate(context, JSON.stringify(result)).qc.severity, 'critical');
 });
+
+test('confirmed bug requires at least one violated rule', () => {
+  const context = { ...voucher, fixture: { ...voucher.fixture, severityAssessment: { kind: 'unassessed' } } };
+  const result = { ...qc(context), violated_rules: [] };
+  assert.throws(() => validate(context, JSON.stringify(result)), /schema/);
+});
+
+test('Critical confirmed bug still requires a violated rule despite reviewed evidence', () => {
+  const context = { ...voucher, fixture: { ...voucher.fixture,
+    severityAssessment: { kind: 'critical_evidence', criterion: 'main_flow_http_500', evidenceReference: 'synthetic-evidence-1' },
+  } };
+  const result = { ...qc(context), severity: 'critical', referenced_rules: [], violated_rules: [] };
+  assert.throws(() => validate(context, JSON.stringify(result)), /schema/);
+});
